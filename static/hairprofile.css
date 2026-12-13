@@ -1,0 +1,81 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ececec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* minimum height so the box extends and doesn't cut off */
+  margin: 0;
+  padding: 20px 0;
+  box-sizing: border-box;
+}
+
+.hair-profile-box {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  text-align: center;
+}
+
+.hair-profile-box h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #000000;
+  font-size: 20px;
+  font-family: 'Monaco', monospace;
+}
+
+.hair-profile-box form {
+  text-align: left;
+}
+
+.hair-profile-box label {
+  display: block;
+  margin: 14px 0 5px;
+  font-size: 14px;
+  color: #333;
+}
+
+.hair-profile-box select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d5d5d5;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #333;
+  font-size: 15px;
+}
+
+.hair-profile-box button {
+  background-color: #d5d5d5;
+  width: 100%;
+  color: #333;
+  border: none;
+  padding: 10px;
+  margin-top: 22px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.hair-profile-box button:hover {
+  background-color: #c8c8c8;
+}
+
+.hair-profile-box .sign-out-btn {
+  background-color: #d32f2f;
+  color: #ffffff;
+}
+
+.hair-profile-box .sign-out-btn:hover {
+  background-color: #b71c1c;
+}
+
+#error-msg {
+  color: #b00020;
+  font-size: 14px;
+  text-align: center;
+  margin: 12px 0 0;
+}

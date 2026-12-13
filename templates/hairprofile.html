@@ -1,36 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fill hair profile | CutConnect</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fill hair profile | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='hairProfile.css') }}">
 </head>
 <body>
-    <div class="hair-profile-box">
-        <h2>Fill Your Hair Profile</h2>
-        <form id="hair-profile-form">
-            <label for="hair-type">Hair Type:</label>
-            <select id="hair-type" name="hair-type" required>
-                <option value="">Select Hair Type</option>
-                <option value="straight">Straight</option>
-                <option value="wavy">Wavy</option>
-                <option value="curly">Curly</option>
-                <option value="coily">Coily</option>
-            </select>
+  <div class="hair-profile-box">
+    <h2>Fill Your Hair Profile</h2>
+    <form id="hair-profile-form">
+      <label for="hair-type">Hair Type:</label>
+      <select id="hair-type" name="hair-type" required>
+        <option value="">Select Hair Type</option>
+        <option value="straight">Straight</option>
+        <option value="wavy">Wavy</option>
+        <option value="curly">Curly</option>
+        <option value="coily">Coily</option>
+      </select>
 
-            <label for="hair-length">Hair Length:</label>
-            <select id="hair-length" name="hair-length" required>
-                <option value="">Select Hair Length</option>
-                <option value="short">Short</option>
-                <option value="medium">Medium</option>
-                <option value="long">Long</option>
-            </select>
+      <label for="hair-thickness">Hair Thickness:</label>
+      <select id="hair-thickness" name="hair-thickness" required>
+        <option value="">Select Hair Thickness</option>
+        <option value="fine">Fine</option>
+        <option value="medium">Medium</option>
+        <option value="coarse">Coarse</option>
+      </select>
 
-            <label for="hair-color">Hair Color:</label>
-            <input type="text" id="hair-color" name="hair-color" placeholder="Enter Hair Color" required>
+      <label for="hair-density">Hair Density:</label>
+      <select id="hair-density" name="hair-density" required>
+        <option value="">Select Hair Density</option>
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
 
-            <button type="submit">Submit Profile</button>
-        </form>
-        <p id="error-msg"></p>
+      <label for="head-shape">Head Shape:</label>
+      <select id="head-shape" name="head-shape" required>
+        <option value="">Select Your Head Shape</option>
+        <option value="oval">Oval</option>
+        <option value="round">Round</option>
+        <option value="square">Square</option>
+        <option value="heart">Heart</option>
+        <option value="diamond">Diamond</option>
+        <option value="oblong">Oblong</option>
+        <option value="triangle">Triangle</option>
+      </select>
+
+      <button type="submit">Submit Profile</button>
+      <button type="button" id="sign-out-btn">Sign Out</button>
+    </form>
+    <p id="error-msg"></p>
+  </div>
 </body>
 </html>
