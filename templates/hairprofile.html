@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fill hair profile | CutConnect</title>
+</head>
+<body>
+    <div class="hair-profile-box">
+        <h2>Fill Your Hair Profile</h2>
+        <form id="hair-profile-form">
+            <label for="hair-type">Hair Type:</label>
+            <select id="hair-type" name="hair-type" required>
+                <option value="">Select Hair Type</option>
+                <option value="straight">Straight</option>
+                <option value="wavy">Wavy</option>
+                <option value="curly">Curly</option>
+                <option value="coily">Coily</option>
+            </select>
+
+            <label for="hair-length">Hair Length:</label>
+            <select id="hair-length" name="hair-length" required>
+                <option value="">Select Hair Length</option>
+                <option value="short">Short</option>
+                <option value="medium">Medium</option>
+                <option value="long">Long</option>
+            </select>
+
+            <label for="hair-color">Hair Color:</label>
+            <input type="text" id="hair-color" name="hair-color" placeholder="Enter Hair Color" required>
+
+            <button type="submit">Submit Profile</button>
+        </form>
+        <p id="error-msg"></p>
+</body>
+</html>

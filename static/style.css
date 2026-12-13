@@ -1,0 +1,41 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ececec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.signin-box {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  text-align: center;
+}
+
+.signin-box h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #000000;
+  font-size: 20x;
+  font-family: 'Monaco', monospace;
+}
+
+.signin-box button {
+  background-color: #d5d5d5;
+  width: 100%;
+  color: #333;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.signin-box button:hover {
+  background-color: #c8c8c8;
+}
