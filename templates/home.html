@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+  <div class="home-container">
+
+    <header class="home-header">
+      <h1>CutConnect</h1>
+
+      <nav class="home-nav">
+        <a href="{{ url_for('hairprofile') }}">Hair profile</a>
+        <a href="{{ url_for('bookings') }}">My Bookings</a>
+        <a href="{{ url_for('book_barbers') }}">Book a barber</a>
+      </nav>
+
+      <form action="{{ url_for('signout') }}" method="post">
+        <button type="submit" id="sign-out-btn">Sign Out</button>
+      </form>
+    </header>
+
+    <div class="grid">
+
+      <!-- First section: My bookings -->
+      <section class="box" aria-labelledby="bookings-heading">
+        <h2 id="bookings-heading">My Bookings</h2>
+
+        {% for booking in bookings %}
+          <div class="card">
+            <span class="status {{ booking.status }}">
+              {{ 'Upcoming' if booking.status == 'upcoming' else 'Completed' }}
+            </span>
+            <strong>{{ booking.when }}</strong>
+            <span class="detail">{{ booking.service }}</span>
+            <span class="detail">{{ booking.shop }}</span>
+          </div>
+        {% else %}
+          <p class="empty">No bookings yet. Find a barber to get started.</p>
+        {% endfor %}
+      </section>
+
+      <!-- Second section: Book a barber -->
+      <section class="box" aria-labelledby="book-heading">
+        <h2 id="book-heading">Book a barber</h2>
+
+        <a href="{{ url_for('book_barbers') }}" class="btn search-btn">Search for barbers</a>
+
+        {% for barber in barbers %}
+          <div class="card">
+            <strong>{{ barber.name }}</strong>
+            <span class="detail">{{ barber.area }}, {{ barber.distance }} miles</span>
+            {% if barber.matches %}
+              <span class="tag">Matches your hair profile</span>
+            {% endif %}
+            <a href="{{ url_for('makeabooking', barber_id=barber.id) }}" class="btn book-btn">Book</a>
+          </div>
+        {% endfor %}
+      </section>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -49,9 +49,9 @@ body {
 }
 
 .hair-profile-box button {
-  background-color: #d5d5d5;
+  background-color: #1890f9;
   width: 100%;
-  color: #333;
+  color: #ffffff;
   border: none;
   padding: 10px;
   margin-top: 22px;
@@ -61,15 +61,15 @@ body {
 }
 
 .hair-profile-box button:hover {
-  background-color: #c8c8c8;
+  background-color: #155fff;
 }
 
-.hair-profile-box .sign-out-btn {
+#sign-out-btn {
   background-color: #d32f2f;
   color: #ffffff;
 }
 
-.hair-profile-box .sign-out-btn:hover {
+#sign-out-btn:hover {
   background-color: #b71c1c;
 }
 
