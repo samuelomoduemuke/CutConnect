@@ -2,17 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign In | CutConnect</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='signin.css') }}">
 </head>
 <body>
-  <div class="signin-box">
-    <h2>Welcome to CutConnect</h2>
-    <button id="google-login" type="button">Sign In with Google</button>
-    <p id="error-msg"></p>
-  </div>
+  <h2>Welcome to CutConnect</h2>
+  <button id="googleSignInBtn" disabled>Sign in with Google</button>
+  <p id="status"></p>
 
-  <script type="module" src="{{ url_for('static', filename='firebaseConfig.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/signin.js') }}"></script>
 </body>
 </html>
