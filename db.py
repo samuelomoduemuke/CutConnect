@@ -1,15 +1,25 @@
 import os
+from dotenv import load_dotenv
 import psycopg2
 from pymongo import MongoClient
 
+load_dotenv()
+
 # Connection strings
-POSTGRES_URL = os.environ["postgresql://neondb_owner:npg_hGJPoynFtf84@ep-snowy-hat-bjwc0ykt-pooler.c-3.eu-west-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"]   # Neon connection string
-MONGO_URL = os.environ["mongodb+srv://somoduemuke_db_user:VvgYQEvjd8wbjVKc@cluster0.8suwkxp.mongodb.net/"]         # MongoDB Atlas connection string
+POSTGRES_URL = os.environ["DATABASE_URL"] # Neon connection string
+MONGO_URL = os.environ["MONGODB_URL"] # MongoDB Atlas connection string
 
 mongo_client = MongoClient(MONGO_URL)
 mongo_db = mongo_client["CutConnect_NoSQL"]
 hair_profiles = mongo_db["hair_profiles"]
 
+def get_profile(user_id):
+    """Return the user's hair profile, or None if they haven't filled it in."""
+    return hair_profiles.find_one({"_id": user_id})
+
+def save_hair_profile(user_id, profile):
+    """Create the profile the first time, update it on later edits."""
+    hair_profiles.update_one({"_id": user_id}, {"$set": profile}, upsert=True)
 
 def get_pg_connection():
     return psycopg2.connect(POSTGRES_URL)

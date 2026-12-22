@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign In | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='signin.css') }}">
 </head>
 <body>
-  <h2>Welcome to CutConnect</h2>
-  <button id="googleSignInBtn" disabled>Sign in with Google</button>
-  <p id="status"></p>
+  <div class="signin-box">
+    <h2>Welcome to CutConnect</h2>
+    <button id="googleSignInBtn" type="button">Sign in with Google</button>
+    <p id="error-msg"></p>
+  </div>
 
-  <script type="module" src="{{ url_for('static', filename='js/signin.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/firebaseConfig.js') }}"></script>
 </body>
 </html>

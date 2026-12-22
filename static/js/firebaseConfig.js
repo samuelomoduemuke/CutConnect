@@ -33,11 +33,11 @@ const auth = getAuth(app); // uses app to retrieve the authentication service fo
 auth.languageCode = "en"; // the google login window will be in English
 const provider = new GoogleAuthProvider(); // the provider for authentication is Google, so users can sign in with their Google account
 
-// NEW: the button starts disabled until the CSRF token has arrived from Flask
-const loginButton = document.getElementById("google-login");
+// the button starts disabled until the CSRF token has arrived from Flask
+const loginButton = document.getElementById("googleSignInBtn");
 loginButton.disabled = true;
 
-// NEW: CSRF token - a random value from Flask that proves the login request came from our own page
+// CSRF token - a random value from Flask that proves the login request came from the page
 let csrfToken = "";
 const prepareCsrf = async () => {
  const res = await fetch("/api/csrf", { credentials: "same-origin" }); // asks Flask for a CSRF token
@@ -47,7 +47,7 @@ const prepareCsrf = async () => {
 
 // sign in logic - when someone presses the sign in button
 const googleLogin = async () => { // these are the instructions for googlelogin, which is called when the user presses the sign in button
- loginButton.disabled = true; // NEW: stops double clicks while signing in
+ loginButton.disabled = true; // tops double clicks while signing in
  document.getElementById("error-msg").textContent = ""; // NEW: clears any old error message
  try { // attempt to sign in with google, if it fails, catch the error and display it to the user
  await setPersistence(auth, inMemoryPersistence); // NEW: Firebase keeps the login in memory only, not in browser storage
@@ -59,7 +59,7 @@ const googleLogin = async () => { // these are the instructions for googlelogin,
  console.log("Signed in as:", user.email); // this shows the user has signed in
  // it displays the user's email in the console (only developer can see)
 
- let nextPage = "/"; // NEW: where to send the user afterwards ("/" or "/hairprofile")
+ let nextPage = "/"; // where to send the user afterwards ("/" or "/hairprofile")
 
  try { // try/finally so the Firebase sign out always runs, even if Flask rejects the token
  // Token the Flask backend will verify

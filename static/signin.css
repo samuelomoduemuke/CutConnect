@@ -21,7 +21,7 @@ body {
   margin-top: 0;
   margin-bottom: 20px;
   color: #000000;
-  font-size: 20x;
+  font-size: 20px;
   font-family: 'Monaco', monospace;
 }
 
@@ -38,4 +38,10 @@ body {
 
 .signin-box button:hover {
   background-color: #c8c8c8;
+}
+
+#error-msg {
+  color: #b00020;
+  font-size: 14px;
+  margin: 12px 0 0;
 }
