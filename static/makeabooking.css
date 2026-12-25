@@ -1,0 +1,207 @@
+
+.home-header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- heading rectangle ---------- */
+.make-booking-box {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.make-booking-box h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-family: 'Monaco', monospace;
+  color: #000;
+}
+
+.make-booking-box .shop-name {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+}
+
+.make-booking-box .shop-address {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.back-link {
+  font-size: 13px;
+  color: #333;
+}
+
+/* ---------- steps ---------- */
+.step {
+  margin-bottom: 20px;
+}
+
+.step label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.step select,
+.step input[type="date"] {
+  width: 100%;
+  max-width: 420px;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 5px;
+  background-color: #ffffff;
+  font-family: inherit;
+}
+
+.step select:disabled,
+.step input[type="date"]:disabled {
+  background-color: #f2f2f2;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* ---------- barber cards ---------- */
+.barber-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.barber-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* the real radio button is hidden; the card shows the state */
+.barber-card input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.barber-card-body {
+  display: block;
+  height: 100%;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  padding: 14px;
+  background-color: #ffffff;
+}
+
+.barber-card-body strong {
+  display: block;
+  font-size: 15px;
+  color: #000;
+}
+
+.barber-card:hover .barber-card-body {
+  border-color: #999;
+}
+
+.barber-card input:checked + .barber-card-body {
+  box-shadow: 0 0 0 2px #000;
+  border-color: #000;
+  background-color: #f7f7f7;
+}
+
+.barber-card input:focus-visible + .barber-card-body {
+  outline: 3px solid #4d90fe;
+  outline-offset: 2px;
+}
+
+/* ---------- time slots ---------- */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+}
+
+.slots-grid .empty {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.slot-btn {
+  padding: 10px 0;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: #ffffff;
+  border: 1px solid #d5d5d5;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.slot-btn:hover {
+  background-color: #ececec;
+}
+
+.slot-btn.selected {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+}
+
+.slot-btn:focus-visible {
+  outline: 3px solid #4d90fe;
+  outline-offset: 2px;
+}
+
+/* ---------- summary and confirm ---------- */
+.summary {
+  margin: 0 0 16px;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ececec;
+  font-size: 14px;
+}
+
+.summary dt {
+  color: #666;
+}
+
+.summary dd {
+  margin: 0;
+  font-weight: bold;
+  text-align: right;
+}
+
+.form-error {
+  min-height: 1em;
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #d32f2f;
+}
+
+.confirm-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.confirm-btn:hover {
+  background-color: #333333;
+}
+
+.confirm-btn:disabled {
+  background-color: #d5d5d5;
+  color: #888;
+  cursor: not-allowed;
+}

@@ -8,7 +8,6 @@ form.addEventListener("submit", async (event) => {
   submitBtn.disabled = true;
 
   try {
-    // Gets the CSRF token (and makes sure the CSRF cookie is set)
     const csrfRes = await fetch("/api/csrf", { credentials: "same-origin" });
     const { csrfToken } = await csrfRes.json();
 
@@ -28,6 +27,12 @@ form.addEventListener("submit", async (event) => {
     });
 
     const data = await res.json();
+
+    if (res.status === 401) {
+      window.location.href = "/signin";
+      return;
+    }    
+
     if (!res.ok) {
       errorMsg.textContent = data.error || "Could not save. Please try again.";
       submitBtn.disabled = false;
@@ -38,5 +43,30 @@ form.addEventListener("submit", async (event) => {
     console.error(err);
     errorMsg.textContent = "Network error. Please try again.";
     submitBtn.disabled = false;
+  }
+});
+
+// signout button
+const signOutBtn = document.getElementById("sign-out-btn");
+
+signOutBtn.addEventListener("click", async () => {
+  signOutBtn.disabled = true;
+  errorMsg.textContent = "";
+  try {
+    const csrfRes = await fetch("/api/csrf", { credentials: "same-origin" });
+    const { csrfToken } = await csrfRes.json();
+
+    const res = await fetch("/api/session/logout", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "X-CSRF-Token": csrfToken }
+    });
+    if (!res.ok) throw new Error("Logout failed");
+
+    window.location.href = "/signin";
+  } catch (err) {
+    console.error(err);
+    errorMsg.textContent = "Could not sign out. Please try again.";
+    signOutBtn.disabled = false;
   }
 });

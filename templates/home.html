@@ -13,14 +13,12 @@
       <h1>CutConnect</h1>
 
       <nav class="home-nav">
-        <a href="{{ url_for('hairprofile') }}">Hair profile</a>
+        <a href="{{ url_for('edit_profile') }}">Hair profile</a>
         <a href="{{ url_for('bookings') }}">My Bookings</a>
         <a href="{{ url_for('book_barbers') }}">Book a barber</a>
       </nav>
 
-      <form action="{{ url_for('signout') }}" method="post">
-        <button type="submit" id="sign-out-btn">Sign Out</button>
-      </form>
+      <button type="button" id="sign-out-btn">Sign Out</button>
     </header>
 
     <div class="grid">
@@ -49,19 +47,24 @@
 
         <a href="{{ url_for('book_barbers') }}" class="btn search-btn">Search for barbers</a>
 
-        {% for barber in barbers %}
-          <div class="card">
-            <strong>{{ barber.name }}</strong>
-            <span class="detail">{{ barber.area }}, {{ barber.distance }} miles</span>
-            {% if barber.matches %}
-              <span class="tag">Matches your hair profile</span>
-            {% endif %}
-            <a href="{{ url_for('makeabooking', barber_id=barber.id) }}" class="btn book-btn">Book</a>
+        {% for shop in shops %}
+          <div class="card" data-shop-id="{{ shop.id }}">
+            <strong>{{ shop.name }}</strong>
+            <span class="detail">{{ shop.address }}</span>
+            <span class="detail">
+              Distance: <span class="distance-value">Calculating...</span>
+            </span>
+            <span class="tag">Matches your hair profile</span>
+            <a href="{{ url_for('makeabooking', shop_id=shop.id) }}" class="btn book-btn">Book</a>
           </div>
+        {% else %}
+          <p class="empty">No shops match your hair profile yet.</p>
         {% endfor %}
       </section>
 
     </div>
   </div>
+  <script src="{{ url_for('static', filename='js/signOut.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/distance.js') }}"></script>
 </body>
 </html>

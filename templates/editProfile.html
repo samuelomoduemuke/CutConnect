@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit hair profile | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='hairProfile.css') }}">
+</head>
+<body>
+
+  {% macro field(name, label, id) %}
+    <label for="{{ id }}">{{ label }}:</label>
+    <select id="{{ id }}" name="{{ name }}" required>
+      <option value="">Select {{ label }}</option>
+      {% for value in options[name] %}
+        <option value="{{ value }}" {% if profile.get(name) == value %}selected{% endif %}>
+          {{ value|capitalize }}
+        </option>
+      {% endfor %}
+    </select>
+  {% endmacro %}
+
+  <div class="hair-profile-box">
+    <h2>Your Hair Profile</h2>
+
+    <form id="hair-profile-form">
+      {{ field('hair_type', 'Hair Type', 'hair-type') }}
+      {{ field('hair_thickness', 'Hair Thickness', 'hair-thickness') }}
+      {{ field('hair_density', 'Hair Density', 'hair-density') }}
+      {{ field('head_shape', 'Head Shape', 'head-shape') }}
+
+      <button type="submit">Save changes</button>
+      <a href="{{ url_for('home') }}">Back to home</a>
+    </form>
+
+    <p id="error-msg"></p>
+    <p id="success-msg"></p>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/editProfile.js') }}"></script>
+</body>
+</html>

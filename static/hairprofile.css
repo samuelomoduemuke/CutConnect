@@ -4,7 +4,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh; /* minimum height so the box extends and doesn't cut off */
+  min-height: 100vh; 
   margin: 0;
   padding: 20px 0;
   box-sizing: border-box;

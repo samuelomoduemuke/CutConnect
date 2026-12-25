@@ -1,0 +1,68 @@
+
+.home-header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.book-barbers-box {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.book-barbers-box h2 {
+  margin: 0;
+  font-size: 18px;
+  font-family: 'Monaco', monospace;
+  color: #000;
+}
+
+.shops-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: stretch;        /* cards in a row share the same height */
+}
+
+.shop-card {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-name {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #000;
+}
+
+.shop-address,
+.shop-distance {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+.distance-value {
+  font-weight: bold;
+  color: #333;
+}
+
+.shop-card .book-btn {
+  margin-top: auto;
+}
+
+.shop-card .shop-distance {
+  margin-bottom: 16px;
+}
+
+.shops-grid .empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px;
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='bookings.css') }}">
+</head>
+<body>
+  <div class="home-container">
+
+    <header class="home-header">
+      <h1><a href="{{ url_for('home') }}">CutConnect</a></h1>
+
+      <nav class="home-nav">
+        <a href="{{ url_for('edit_profile') }}">Hair profile</a>
+        <a href="{{ url_for('bookings') }}">My Bookings</a>
+        <a href="{{ url_for('book_barbers') }}">Book a barber</a>
+      </nav>
+
+      <button type="button" id="sign-out-btn">Sign Out</button>
+    </header>
+
+    <div class="bookings-box">
+      <h2>My Bookings</h2>
+    </div>
+
+    <p id="bookings-error" class="form-error" role="alert"></p>
+
+    <div class="bookings-list">
+      {% for booking in bookings %}
+        <div class="booking-card">
+          <div class="booking-when">
+            <strong>{{ booking.date }}</strong>
+            <span class="detail">{{ booking.time }}</span>
+          </div>
+
+          <div class="booking-service">
+            <strong>{{ booking.service }}</strong>
+            <span class="detail">&pound;{{ '%.2f' | format(booking.price) }}</span>
+          </div>
+
+          <div class="booking-barber">
+            <strong>{{ booking.barber }}</strong>
+            <span class="detail">Barber</span>
+          </div>
+
+          <div class="booking-shop">
+            <strong>{{ booking.shop }}</strong>
+            <span class="detail">{{ booking.address }}</span>
+          </div>
+
+          <span class="status {{ booking.status }}">{{ booking.status_label }}</span>
+
+          {% if booking.status == 'upcoming' %}
+            <div class="booking-actions">
+              <a href="{{ url_for('edit_booking', booking_id=booking.id) }}" class="btn edit-btn">Edit</a>
+              <button type="button" class="cancel-btn" data-booking-id="{{ booking.id }}">Cancel</button>
+            </div>
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="empty">
+          You have no bookings yet.
+          <a href="{{ url_for('book_barbers') }}">Find a barber</a> to get started.
+        </p>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/signOut.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/bookings.js') }}"></script>
+</body>
+</html>

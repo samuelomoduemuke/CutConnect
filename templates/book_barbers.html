@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a barber | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='book_barbers.css') }}">
+</head>
+<body>
+  <div class="home-container">
+    <header class="home-header">
+      <h1><a href="{{ url_for('home') }}">CutConnect</a></h1>
+
+      <nav class="home-nav">
+        <a href="{{ url_for('edit_profile') }}">Hair profile</a>
+        <a href="{{ url_for('bookings') }}">My Bookings</a>
+        <a href="{{ url_for('book_barbers') }}">Book a barber</a>
+      </nav>
+
+      <button type="button" id="sign-out-btn">Sign Out</button>
+    </header>
+
+    <div class="book-barbers-box">
+      <h2>Book a barber</h2>
+    </div>
+
+    <div class="shops-grid">
+      {% for shop in shops %}
+        <div class="shop-card" data-shop-id="{{ shop.id }}">
+          <h3 class="shop-name">{{ shop.name }}</h3>
+          <p class="shop-address">{{ shop.address }}</p>
+          <p class="shop-distance">
+            Distance: <span class="distance-value">Calculating...</span>
+          </p>
+          <a href="{{ url_for('makeabooking', shop_id=shop.id) }}" class="btn book-btn">Book</a>
+        </div>
+      {% else %}
+        <p class="empty">No shops match your hair profile yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/signOut.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/distance.js') }}"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ body {
   margin: 0 auto;
 }
 
-/* Header: title on the left, links and sign out on the right */
+
 .home-header {
   display: flex;
   flex-wrap: wrap;
@@ -21,7 +21,7 @@ body {
 }
 
 .home-header h1 {
-  margin: 0 auto 0 0;      /* auto right margin pushes everything else right */
+  margin: 0 auto 0 0; 
   font-size: 20px;
   font-family: 'Monaco', monospace;
   color: #000;
@@ -91,7 +91,7 @@ body {
   margin-top: 3px;
 }
 
-/* Booking status label */
+
 .status {
   float: right;
   font-size: 12px;
@@ -117,7 +117,6 @@ body {
   font-size: 14px;
 }
 
-/* Links that look like buttons */
 .btn {
   display: block;
   box-sizing: border-box;

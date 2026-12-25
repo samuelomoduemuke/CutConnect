@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make a booking | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='makeabooking.css') }}">
+</head>
+<body>
+  <div class="home-container">
+
+    <header class="home-header">
+      <h1><a href="{{ url_for('home') }}">CutConnect</a></h1>
+
+      <nav class="home-nav">
+        <a href="{{ url_for('edit_profile') }}">Hair profile</a>
+        <a href="{{ url_for('bookings') }}">My Bookings</a>
+        <a href="{{ url_for('book_barbers') }}">Book a barber</a>
+      </nav>
+
+      <button type="button" id="sign-out-btn">Sign Out</button>
+    </header>
+
+    <!-- Heading rectangle with the chosen shop -->
+    <div class="make-booking-box">
+      <h2>Make a booking</h2>
+      <p class="shop-name">{{ shop.name }}</p>
+      <p class="shop-address">{{ shop.address }}</p>
+      <a href="{{ url_for('book_barbers') }}" class="back-link">&larr; Back to shops</a>
+    </div>
+
+    <form id="booking-form" data-shop-id="{{ shop.id }}" novalidate>
+
+      <!-- Step 1: barber -->
+      <section class="box step" aria-labelledby="step-barber">
+        <h2 id="step-barber">Choose a barber</h2>
+
+        <div class="barber-grid">
+          {% for barber in barbers %}
+            <label class="barber-card">
+              <input type="radio" name="barber_id" value="{{ barber.id }}" required>
+              <span class="barber-card-body">
+                <strong>{{ barber.name }}</strong>
+                {% if barber.matches %}
+                  <span class="tag">Matches your hair profile</span>
+                {% endif %}
+                <span class="detail">{{ barber.bio }}</span>
+                <span class="detail">
+                  Specialises in: {{ barber.specialisms | join(', ') }}
+                </span>
+              </span>
+            </label>
+          {% else %}
+            <p class="empty">This shop has no barbers yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Step 2: service (the script shows only the ones the chosen barber offers) -->
+      <section class="box step" aria-labelledby="step-service">
+        <h2 id="step-service">Choose a service</h2>
+
+        <label for="service-select">Service</label>
+        <select id="service-select" name="service_id" required disabled>
+          <option value="">Choose a barber first</option>
+          {% for service in services %}
+            <option value="{{ service.id }}"
+                    data-price="{{ service.price }}"
+                    data-duration="{{ service.duration }}"
+                    data-barber-ids="{{ service.barber_ids | join(',') }}"
+                    hidden>
+              {{ service.name }} - £{{ '%.2f' | format(service.price) }} ({{ service.duration }} min)
+            </option>
+          {% endfor %}
+        </select>
+      </section>
+
+      <!-- Step 3: date -->
+      <section class="box step" aria-labelledby="step-date">
+        <h2 id="step-date">Choose a date</h2>
+
+        <label for="booking-date">Date</label>
+        <input type="date" id="booking-date" name="date"
+               min="{{ min_date }}" max="{{ max_date }}" required disabled>
+      </section>
+
+      <!-- Step 4: free time slots (filled in by the script) -->
+      <section class="box step" aria-labelledby="step-time">
+        <h2 id="step-time">Choose a time</h2>
+
+        <div id="slots" class="slots-grid" aria-live="polite">
+          <p class="empty">Choose a barber, service and date to see free times.</p>
+        </div>
+
+        <input type="hidden" id="start-time" name="start_time">
+      </section>
+
+      <!-- Step 5: confirm -->
+      <section class="box step" aria-labelledby="step-confirm">
+        <h2 id="step-confirm">Confirm your booking</h2>
+
+        <dl class="summary">
+          <div><dt>Shop</dt><dd id="sum-shop">{{ shop.name }}</dd></div>
+          <div><dt>Barber</dt><dd id="sum-barber">-</dd></div>
+          <div><dt>Service</dt><dd id="sum-service">-</dd></div>
+          <div><dt>Price</dt><dd id="sum-price">-</dd></div>
+          <div><dt>Date and time</dt><dd id="sum-when">-</dd></div>
+        </dl>
+
+        <p id="error-msg" class="form-error" role="alert"></p>
+
+        <button type="submit" id="confirm-btn" class="btn confirm-btn" disabled>
+          Confirm booking
+        </button>
+      </section>
+
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/signOut.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/makeabooking.js') }}"></script>
+</body>
+</html>

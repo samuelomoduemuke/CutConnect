@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit booking | CutConnect</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='makeabooking.css') }}">
+</head>
+<body>
+  <div class="home-container">
+
+    <header class="home-header">
+      <h1><a href="{{ url_for('home') }}">CutConnect</a></h1>
+
+      <nav class="home-nav">
+        <a href="{{ url_for('edit_profile') }}">Hair profile</a>
+        <a href="{{ url_for('bookings') }}">My Bookings</a>
+        <a href="{{ url_for('book_barbers') }}">Book a barber</a>
+      </nav>
+
+      <button type="button" id="sign-out-btn">Sign Out</button>
+    </header>
+
+    <div class="make-booking-box">
+      <h2>Edit booking</h2>
+      <p class="shop-name">{{ booking.shop }}</p>
+      <p class="shop-address">{{ booking.address }}</p>
+      <a href="{{ url_for('bookings') }}" class="back-link">&larr; Back to my bookings</a>
+    </div>
+
+    <form id="edit-form" novalidate
+          data-booking-id="{{ booking.id }}"
+          data-shop-id="{{ booking.shop_id }}"
+          data-barber-id="{{ booking.barber_id }}"
+          data-service-id="{{ booking.service_id }}">
+
+      <section class="box step" aria-labelledby="step-current">
+        <h2 id="step-current">Current booking</h2>
+        <dl class="summary">
+          <div><dt>Barber</dt><dd>{{ booking.barber }}</dd></div>
+          <div><dt>Service</dt><dd>{{ booking.service }}</dd></div>
+          <div><dt>Price</dt><dd>&pound;{{ '%.2f' | format(booking.price) }}</dd></div>
+          <div><dt>Date and time</dt><dd>{{ booking.date }}, {{ booking.time }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="box step" aria-labelledby="step-date">
+        <h2 id="step-date">1. Choose a new date</h2>
+        <label for="booking-date">Date</label>
+        <input type="date" id="booking-date" name="date"
+               min="{{ min_date }}" max="{{ max_date }}" required>
+      </section>
+
+      <section class="box step" aria-labelledby="step-time">
+        <h2 id="step-time">2. Choose a new time</h2>
+        <div id="slots" class="slots-grid" aria-live="polite">
+          <p class="empty">Choose a date to see free times.</p>
+        </div>
+      </section>
+
+      <section class="box step" aria-labelledby="step-save">
+        <h2 id="step-save">3. Save changes</h2>
+        <dl class="summary">
+          <div><dt>New date and time</dt><dd id="sum-when">-</dd></div>
+        </dl>
+
+        <p id="error-msg" class="form-error" role="alert"></p>
+
+        <button type="submit" id="save-btn" class="btn confirm-btn" disabled>Save changes</button>
+      </section>
+
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/signOut.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/editBooking.js') }}"></script>
+</body>
+</html>
